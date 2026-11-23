@@ -98,6 +98,7 @@ export * from "./endgame-skills";
 export * from "./reality-upgrades";
 export * from "./imaginary-upgrades";
 export * from "./duality-upgrades";
+export * from "./quaternary-upgrades";
 export * from "./endgame-upgrades";
 export * from "./divinity-upgrades";
 export * from "./resurgence-upgrades";
