@@ -25,7 +25,9 @@ export default {
       this.baseRMCap.copyFrom(MachineHandler.baseRMCap);
       this.capRM.copyFrom(MachineHandler.hardcapRM);
       this.scaleTime = MachineHandler.scaleTimeForIM;
-      this.capStr = formatMachines(MachineHandler.hardcapRM, MachineHandler.currentIMCap, MachineHandler.currentDMCap);
+      this.capStr = formatMachines(
+        MachineHandler.hardcapRM, MachineHandler.currentIMCap, MachineHandler.currentDMCap, MachineHandler.currentQMCap
+      );
       this.showingRows = PlayerProgress.endgameUnlocked() ? 6 : 5;
     },
     id(row, column) {
