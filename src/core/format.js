@@ -92,15 +92,16 @@ window.formatRarity = function formatRarity(value) {
 };
 
 // We assume 2/0, 2/2 decimal places to keep parameter count sensible; this is used very rarely
-window.formatMachines = function formatMachines(realPart, imagPart, dualPart) {
+window.formatMachines = function formatMachines(realPart, imagPart, dualPart, quaterPart) {
   if (isEND()) return "END";
   const parts = [];
   if (Decimal.neq(realPart, 0)) parts.push(format(realPart, 2));
   if (Decimal.neq(imagPart, 0)) parts.push(`${format(imagPart, 2, 2)}i`);
   if (Decimal.neq(dualPart, 0)) parts.push(`${format(dualPart, 2, 2)}j`);
+  if (Decimal.neq(quaterPart, 0)) parts.push(`${format(quaterPart, 2, 2)}k`);
   // This function is used for just RM and just iM in a few spots, so we have to push both parts conditionally
   // Nonetheless, we also need to special-case both zero so that it doesn't end up displaying as an empty string
-  if (Decimal.eq(realPart, 0) && Decimal.eq(imagPart, 0) && Decimal.eq(dualPart, 0)) return format(0);
+  if (Decimal.eq(realPart, 0) && Decimal.eq(imagPart, 0) && Decimal.eq(dualPart, 0) && Decimal.eq(quaterPart, 0)) return format(0);
   return parts.join(" + ");
 };
 
