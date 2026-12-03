@@ -17,6 +17,7 @@ export default {
       projectedRM: new Decimal(),
       newIMCap: new Decimal(),
       newDMCap: new Decimal(),
+      newQMCap: new Decimal(),
       realityTime: 0,
       glyphLevel: new Decimal(),
       nextGlyphPercent: 0,
@@ -45,10 +46,13 @@ export default {
         return `(Projected: ${format(this.projectedRM, 2)} RM)`;
       }
       if (this.newIMCap.neq(0) && this.newDMCap.eq(0)) {
-        return `(iM Cap: ${formatMachines(0, this.newIMCap, 0)})`;
+        return `(iM Cap: ${formatMachines(0, this.newIMCap, 0, 0)})`;
       }
-      if (this.newDMCap.neq(0)) {
-        return `(jM Cap: ${formatMachines(0, 0, this.newDMCap)})`;
+      if (this.newDMCap.neq(0) && this.newQMCap.eq(0)) {
+        return `(jM Cap: ${formatMachines(0, 0, this.newDMCap, 0)})`;
+      }
+      if (this.newQMCap.neq(0)) {
+        return `(kM Cap: ${formatMachines(0, 0, 0, this.newQMCap)})`;
       }
       if (this.machinesGained.lt(Number.MAX_VALUE)) {
         return `(${format(this.machinesGained.divide(this.realityTime), 2, 2)} RM/min)`;
@@ -118,6 +122,7 @@ export default {
         .clampMax(MachineHandler.hardcapRM);
       this.newIMCap.copyFrom(MachineHandler.projectedIMCap);
       this.newDMCap.copyFrom(MachineHandler.projectedDMCap);
+      this.newQMCap.copyFrom(MachineHandler.projectedQMCap);
       this.machinesGained = this.projectedRM.clampMax(MachineHandler.distanceToRMCap);
       this.realityTime = Time.thisRealityRealTime.totalMinutes.toNumber();
       this.glyphLevel.copyFrom(gainedGlyphLevel().actualLevel);
