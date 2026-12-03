@@ -905,3 +905,11 @@ Currency.stellarAugmenters = new class extends DecimalCurrency {
     player.universes.stellarAugmenters = newValue;
   }
 }();
+
+Currency.quaternionMachines = new class extends DecimalCurrency {
+  get value() { return player.reality.quaternionMachines; }
+  set value(value) {
+    const newValue = new Decimal(value);
+    player.reality.quaternionMachines = Decimal.clampMax(newValue, MachineHandler.currentQMCap);
+  }
+}();
