@@ -9,12 +9,13 @@ function formatInt(value) {
   return formatWithCommas(typeof value === "number" ? value.toFixed(0) : value.toNumber().toFixed(0));
 }
 
-function formatMachines(realPart, imagPart, dualPart) {
+function formatMachines(realPart, imagPart, dualPart, quaterPart) {
   const parts = [];
   if (Decimal.neq(realPart, 0)) parts.push(format(realPart, 2));
   if (Decimal.neq(imagPart, 0)) parts.push(`${format(imagPart, 2, 2)}i`);
   if (Decimal.neq(dualPart, 0)) parts.push(`${format(dualPart, 2, 2)}j`);
-  if (Decimal.eq(realPart, 0) && Decimal.eq(imagPart, 0) && Decimal.eq(dualPart, 0)) return format(0);
+  if (Decimal.neq(quaterPart, 0)) parts.push(`${format(quaterPart, 2, 2)}k`);
+  if (Decimal.eq(realPart, 0) && Decimal.eq(imagPart, 0) && Decimal.eq(dualPart, 0) && Decimal.eq(quaterPart, 0)) return format(0);
   return parts.join(" + ");
 }
 
