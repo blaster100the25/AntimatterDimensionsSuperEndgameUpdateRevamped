@@ -25,7 +25,9 @@ export default {
       this.baseIMCap.copyFrom(MachineHandler.baseIMHardcap);
       this.capIM.copyFrom(MachineHandler.hardcapIM);
       this.scaleTime = MachineHandler.scaleTimeForDM;
-      this.capStr = formatMachines(MachineHandler.hardcapRM, MachineHandler.currentIMCap, MachineHandler.currentDMCap);
+      this.capStr = formatMachines(
+        MachineHandler.hardcapRM, MachineHandler.currentIMCap, MachineHandler.currentDMCap, MachineHandler.currentQMCap
+      );
       this.showingRows = Slabdrill.isDestroyed ? 6 : 5;
     },
     id(row, column) {
