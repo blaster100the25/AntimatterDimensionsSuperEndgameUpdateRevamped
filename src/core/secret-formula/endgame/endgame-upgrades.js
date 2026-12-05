@@ -311,4 +311,62 @@ export const endgameUpgrades = [
     effect: () => player.disablePostReality ? 1 : Decimal.min(Decimal.pow(Decimal.max(Decimal.log10(Decimal.log10(player.antimatter.add(1)).add(1)).div(100), 1), 0.05), 1.2).toNumber(),
     formatEffect: value => formatX(value, 2, 4)
   },
+  {
+    name: "Replication Diversity",
+    id: 26,
+    cost: Decimal.pow10(1e10),
+    requirement: () => `${format(1e40)} Replicanti Galaxies`,
+    hasFailed: () => false,
+    checkRequirement: () => Replicanti.galaxies.total.gte(1e40),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    description: () => `Contingent Replicanti Galaxy Scaling is weaker based on Celestial Matter`,
+    effect: () => player.disablePostReality ? 1 : DC.D1.div(Currency.celestialMatter.value.max(10).log10().log10().max(10).div(10).pow(2)),
+    formatEffect: value => formatDecimalPercents(DC.D1.sub(value), 2, 2)
+  },
+  {
+    name: "Celestially Fundamental",
+    id: 27,
+    cost: Decimal.pow10(5e10),
+    requirement: () => `${format("e1e15")} Celestial Matter`,
+    hasFailed: () => false,
+    checkRequirement: () => Currency.celestialMatter.gte("e1e15"),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    description: () => `Celestial Dimension multiplier based on years spent in this Endgame`,
+    effect: () => player.disablePostReality ? 1 : Decimal.pow10(Time.thisEndgame.totalYears.max(1e10).log10().log10().pow(7)),
+    formatEffect: value => formatX(value, 2, 2)
+  },
+  {
+    name: "Celestially Divine",
+    id: 28,
+    cost: Decimal.pow10(1e11),
+    requirement: () => `${format("e2e9")} Divine Matter`,
+    hasFailed: () => false,
+    checkRequirement: () => Currency.divineMatter.gte("e2e9"),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    description: () => `Celestial Points are boosted based on Divine Energy`,
+    effect: () => player.disablePostReality ? 1 : Currency.divineMatter.value.max(10).log10().log10().max(8).div(8),
+    formatEffect: value => formatPow(value, 2, 3)
+  },
+  {
+    name: "Bigger Realism",
+    id: 29,
+    cost: Decimal.pow10(5e11),
+    requirement: () => `${formatInt(1120)} total Ra memory levels`,
+    hasFailed: () => false,
+    checkRequirement: () => Ra.totalPetLevel >= 1120,
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    description: () => `Reality Glyph Sacrifice multiplier turns into a nerfed power effect`,
+    effect: () => player.disablePostReality ? 1 : GlyphSacrifice.reality.effectValue.max(1).log10().div(100).add(1),
+    formatEffect: value => formatPow(value, 2, 3)
+  },
+  {
+    name: "Superior Module",
+    id: 30,
+    cost: Decimal.pow10(1e12),
+    requirement: () => `${format("e9e15")} Celestial Matter`,
+    hasFailed: () => false,
+    checkRequirement: () => Currency.celestialMatter.gte("e9e15"),
+    checkEvent: GAME_EVENT.GAME_TICK_AFTER,
+    description: () => `Unlock Super Endgame`
+  }
 ];
