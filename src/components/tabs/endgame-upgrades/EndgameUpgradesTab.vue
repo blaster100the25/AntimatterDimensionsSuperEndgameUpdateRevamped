@@ -51,7 +51,7 @@ export default {
       <br>
     </div>
     <div
-      v-for="row in 5"
+      v-for="row in 6"
       :key="row"
       class="l-endgame-upgrade-grid__row"
     >
