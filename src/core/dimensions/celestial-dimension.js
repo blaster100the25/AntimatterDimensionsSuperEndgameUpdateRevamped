@@ -129,7 +129,7 @@ class CelestialDimensionState extends DimensionState {
     mult = mult.powEffectsOf(SingularityMilestone.dimensionPow, Ra.unlocks.celestialDimensionPower);
     mult = mult.pow(CelestialDimensions.alphaDecayRemnant);
     mult = mult.times(CelestialDimBoost.multiplierToCDTier());
-    mult = mult.timesEffectOf(CelestialInfinityUpgrade.antimatterCelestialDimBuff);
+    mult = mult.timesEffectsOf(CelestialInfinityUpgrade.antimatterCelestialDimBuff, EndgameUpgrade(27));
     mult = mult.powEffectsOf(ResurgenceUpgrade.synergy2, EndgameMastery(302));
     mult = mult.pow(Achievements.powerConv(EndgameMastery(191).effectOrDefault(1)));
     return mult;
