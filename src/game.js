@@ -1832,7 +1832,7 @@ export function gainedCelestialPoints() {
   }
   cp = Alpha.isDestroyed ? cp : Decimal.max(Decimal.min(cp, DC.NUMMAX.sub(player.endgame.celestialPoints)), 0);
   cp = Decimal.pow(cp, Decimal.pow(2 * EndgameMastery(232).effectOrDefault(1), player.celestials.pelle.divinities));
-  cp = cp.powEffectsOf(EndgameMastery(212));
+  cp = cp.powEffectsOf(EndgameMastery(212), EndgameUpgrade(28));
   return cp.floor();
 }
 
