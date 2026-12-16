@@ -609,7 +609,7 @@ export const ReplicantiUpgrade = {
         increase = increase.times(DC.E5.pow(Decimal.pow(galaxies.sub(this.remoteRGStart).add(1), 2)));
       }
       if (galaxies.gte(this.contingentRGStart)) {
-        increase = increase.pow(Decimal.pow(1.0002, galaxies.sub(this.contingentRGStart)));
+        increase = increase.pow(Decimal.pow(1 + 0.0002 * EndgameUpgrade(26).effectOrDefault(DC.D1).toNumber(), galaxies.sub(this.contingentRGStart)));
       }
       return increase;
     }
@@ -637,7 +637,7 @@ export const ReplicantiUpgrade = {
       const logDistantScaling = new Decimal(50);
       const logRemoteScaling = DC.D5;
       const extraIncrements = DC.D5;
-      const contingentScalingFactor = 1.0002;
+      const contingentScalingFactor = 1 + 0.0002 * EndgameUpgrade(26).effectOrDefault(DC.D1).toNumber();
 
       const cur = new Decimal(Currency.infinityPoints.value.times(TimeStudy(233).effectOrDefault(1)).timesEffectOf(PelleRifts.vacuum.milestones[1]).max(1).log10());
 
@@ -747,7 +747,7 @@ export const ReplicantiUpgrade = {
         logCost = logCost.add(new Decimal(logRemoteScaling).times(numRemote).times(numRemote.add(1)).times(numRemote.times(2).add(1)).div(6));
       }
       if (count.gt(contingentReplicatedGalaxyStart)) {
-        const contingentScalingFactor = 1.0002;
+        const contingentScalingFactor = 1 + 0.0002 * EndgameUpgrade(26).effectOrDefault(DC.D1).toNumber();
         const numContingent = count.sub(contingentReplicatedGalaxyStart);
         logCost = logCost.times(Decimal.pow(contingentScalingFactor, numContingent));
       }
