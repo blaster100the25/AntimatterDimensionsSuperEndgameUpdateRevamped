@@ -332,7 +332,7 @@ export const endgameUpgrades = [
     checkRequirement: () => Currency.celestialMatter.gte("e2e15"),
     checkEvent: GAME_EVENT.GAME_TICK_AFTER,
     description: () => `Celestial Dimension multiplier based on years spent in this Endgame`,
-    effect: () => player.disablePostReality ? 1 : Decimal.pow10(Time.thisEndgame.totalYears.max(1e10).log10().log10().pow(7)),
+    effect: () => player.disablePostReality ? 1 : Decimal.pow10(Time.thisEndgame.totalYears.max(1e10).log10().log10().pow(8.5)),
     formatEffect: value => formatX(value, 2, 2)
   },
   {
